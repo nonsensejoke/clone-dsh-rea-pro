@@ -1,0 +1,52 @@
+{
+  "name": "dsh-rea-pro",
+  "version": "1.0.6-session.2",
+  "description": "REA reverse-engineering tools with an inherited, revision-safe switch scoped to each DeepSeek Harness session; independent rea-remote servers remain unaffected.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AcuteSZW",
+  "homepage": "https://github.com/AcuteSZW/dsh-rea-pro#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AcuteSZW/dsh-rea-pro.git"
+  },
+  "keywords": ["dsh", "deepseek-harness", "dsh-plugin", "rea", "reverse-engineering", "mcp", "session"],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["*.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "VERIFICATION.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
+  "scripts": {
+    "test": "node --import ./test/dsh-loader.js --test test/*.test.js"
+  },
+  "dependencies": {
+    "rea-agents": "^6.8.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-storage-domain": "*",
+    "@deepseek-ai/dsh-tool-registry-native": "*",
+    "@deepseek-ai/dsh-scope": "*",
+    "zod": "^4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-storage-domain": { "optional": true },
+    "@deepseek-ai/dsh-tool-registry-native": { "optional": true },
+    "@deepseek-ai/dsh-scope": { "optional": true },
+    "zod": { "optional": true }
+  },
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1",
+    "dsh": ">=0.4.0-rc.2 <0.5.0"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

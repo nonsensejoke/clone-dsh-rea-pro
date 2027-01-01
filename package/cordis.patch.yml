@@ -1,0 +1,7 @@
+# Replace the existing dsh-rea-pro bundle; keep its Host row identity.
+# Only the rea server is controlled. Independently configured rea-remote remains separate.
+- insert:
+    - id: rea-host-control
+      name: 'dsh-rea-pro'
+      config:
+        serverName: rea

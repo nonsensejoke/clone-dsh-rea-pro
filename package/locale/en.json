@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "REA session switch",
+    "description": "Enable REA tools per session from the composer. Only a newly delegated child agent's first session creation copies its direct parent's setting; thereafter the two are independent. Shows readiness and retry; controls rea, not independent rea-remote servers."
+  }
+}
